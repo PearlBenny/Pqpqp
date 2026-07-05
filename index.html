@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>عيد ميلاد سعيد ✨</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================
+           1. CONFIGURATION & VARIABLES
+           ========================================== */
+        :root {
+            --primary-pink: #E8B4B8;
+            --light-pink: #FAF3F3;
+            --dark-pink: #A4777E;
+            --text-dark: #3A3335;
+            --text-muted: #8A7B7E;
+            --font-main: 'Tajawal', sans-serif;
+            --transition-speed: 0.7s;
+        }
+
+        /* ==========================================
+           2. GENERAL & BASE STYLES
+           ========================================== */
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body, html { width: 100%; height: 100%; overflow: hidden; font-family: var(--font-main); background-color: var(--light-pink); color: var(--text-dark); user-select: none; }
+        .bg-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at top, #FFF9F9 0%, #FAF3F3 50%, #EFE5E6 100%); z-index: 1; pointer-events: none; }
+
+        /* ==========================================
+           3. SCENE MANAGER & TRANSITIONS
+           ========================================== */
+        .scene { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 1rem; text-align: center; z-index: 2; opacity: 0; pointer-events: none; transition: opacity var(--transition-speed) ease-in-out, transform var(--transition-speed) ease-in-out; transform: translateY(20px) scale(0.98); }
+        .scene.active { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+        
+        .card { padding: 2rem 1rem; width: 100%; max-width: 500px; display: flex; flex-direction: column; align-items: center; gap: 2rem; }
+        h2 { font-size: 1.8rem; font-weight: 700; color: var(--text-dark); line-height: 1.5; margin-bottom: 0.5rem; }
+        
+        .btn { font-family: var(--font-main); border: none; padding: 0.9rem 2.2rem; font-size: 1.15rem; font-weight: 700; border-radius: 50px; cursor: pointer; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 8px 20px rgba(0,0,0,0.06); z-index: 5; }
+        .btn-primary { background-color: var(--dark-pink); color: white; }
+        .btn-secondary { background-color: transparent; color: var(--dark-pink); border: 2px solid var(--primary-pink); }
+        .btn-full { width: 100%; margin-top: 1rem; }
+
+        /* ==========================================
+           4. INTRO SCREEN
+           ========================================== */
+        #intro-scene { background-color: #2D2728; color: #ffffff; z-index: 10; }
+        #intro-scene .text-1 { font-size: 2rem; font-weight: 700; opacity: 0; transform: translateY(20px); transition: all 1s ease; color: #F5E6E8; }
+        #intro-scene .text-2 { font-size: 1.1rem; color: #A69B9D; margin-top: 1.5rem; opacity: 0; transition: all 1s ease; animation: pulse 2s infinite alternate; }
+
+        /* ==========================================
+           5. SCENE 1: BUTTONS
+           ========================================== */
+        .btn-container-s1 { display: flex; gap: 1rem; align-items: center; justify-content: center; width: 100%; min-height: 150px; }
+
+        /* ==========================================
+           6. SCENE 2: SLIDER
+           ========================================== */
+        .slider-wrapper { display: flex; flex-direction: column; align-items: center; height: 280px; margin: 1rem 0; position: relative; justify-content: space-between; }
+        .slider-label { font-weight: 700; font-size: 1.3rem; }
+        .slider-container { position: relative; height: 180px; width: 40px; display: flex; justify-content: center; align-items: center; }
+        #sad-emoji { position: absolute; bottom: -5px; font-size: 2.2rem; opacity: 0; transition: all 0.3s ease; z-index: 10; }
+        
+        .vertical-slider {
+            -webkit-appearance: none; appearance: none; width: 180px; height: 12px; border-radius: 10px; outline: none; position: absolute;
+            transform: rotate(-90deg);
+            background: linear-gradient(to right, #2ed573 0%, #eccc68 50%, #ff4757 100%);
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .vertical-slider::-webkit-slider-thumb {
+            -webkit-appearance: none; appearance: none; width: 36px; height: 36px; border-radius: 50%; background: #fff; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.2); border: 3px solid var(--text-dark); transition: transform 0.1s;
+        }
+
+        /* ==========================================
+           7. SCENE 3: CAKE
+           ========================================== */
+        .simple-cake { width: 350px; height: auto; margin: 1rem 0; cursor: grab; filter: drop-shadow(0 15px 30px rgba(0,0,0,0.1)); -webkit-user-drag: none; }
+        .simple-cake:active { cursor: grabbing; }
+        .cake-container { position: relative; width: 350px; height: 350px; display: flex; justify-content: center; align-items: center; }
+
+        /* ==========================================
+           8. SCENE 4 & LETTER OVERLAY
+           ========================================== */
+        .envelope-wrapper { position: relative; width: 280px; height: 180px; margin-top: 1rem; cursor: pointer; background: #FDFBFC; border-radius: 8px; box-shadow: 0 12px 30px rgba(164, 119, 126, 0.15); border: 1px solid #F0E6E8; }
+        .envelope-front { position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; border-left: 140px solid #F8F4F5; border-right: 140px solid #F8F4F5; border-bottom: 90px solid #F3ECED; border-top: 90px solid transparent; border-radius: 0 0 8px 8px; z-index: 4; pointer-events: none; }
+        .envelope-flap { position: absolute; top: 0; left: 0; width: 0; height: 0; border-left: 140px solid transparent; border-right: 140px solid transparent; border-top: 100px solid #FDFBFC; transform-origin: top; transition: transform 0.7s cubic-bezier(0.165, 0.84, 0.44, 1); z-index: 5; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.04)); }
+        .envelope-wrapper.open .envelope-flap { transform: rotateX(180deg); z-index: 1; }
+        .heart-seal { position: absolute; top: 80px; left: 50%; transform: translateX(-50%); width: 40px; height: 40px; background: var(--dark-pink); border-radius: 50%; display: flex; justify-content: center; align-items: center; color: white; font-size: 1.2rem; z-index: 6; transition: opacity 0.3s ease; box-shadow: 0 4px 10px rgba(164, 119, 126, 0.4); }
+        .envelope-wrapper.open .heart-seal { opacity: 0; }
+
+        .letter-popup-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(45, 39, 40, 0.6); backdrop-filter: blur(6px); z-index: 20; opacity: 0; pointer-events: none; transition: opacity 0.6s ease; display: flex; justify-content: center; align-items: center; padding: 1.5rem; }
+        .letter-popup-overlay.active { opacity: 1; pointer-events: auto; }
+        .letter { width: 100%; max-width: 380px; background: #FFFEFC; border-radius: 12px; padding: 2.5rem; box-shadow: 0 25px 50px rgba(0,0,0,0.15); transform: translateY(60px) scale(0.95); transition: all 0.7s cubic-bezier(0.165, 0.84, 0.44, 1); position: relative; overflow: hidden; display: flex; flex-direction: column; }
+        .letter::before { content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 6px; background: var(--dark-pink); }
+        .letter-popup-overlay.active .letter { transform: translateY(0) scale(1); }
+        .letter-header { text-align: right; font-weight: 700; color: var(--dark-pink); font-size: 1.3rem; margin-bottom: 1rem; }
+        .letter-body { text-align: justify; line-height: 1.8; font-size: 1.1rem; color: #5A4E50; margin-bottom: 1.5rem; }
+        .letter-footer { text-align: left; font-weight: 700; color: var(--dark-pink); font-size: 1.2rem; margin-bottom: 1.5rem; }
+
+        /* ==========================================
+           9. SCENE 5: GIFTS MENU
+           ========================================== */
+        .gifts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; margin-top: 1rem; }
+        .gift-img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 16px; cursor: pointer; box-shadow: 0 8px 20px rgba(164, 119, 126, 0.2); transition: transform 0.3s; animation: gentle-shake 3s infinite ease-in-out; }
+        .gift-img:hover { transform: scale(1.05); }
+        .gift-img:nth-child(1) { animation-delay: 0s; } .gift-img:nth-child(2) { animation-delay: 0.7s; }
+        .gift-img:nth-child(3) { animation-delay: 1.4s; } .gift-img:nth-child(4) { animation-delay: 2.1s; }
+
+        @keyframes gentle-shake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-3deg) translateY(-2px); }
+            50% { transform: rotate(3deg) translateY(0px); }
+            75% { transform: rotate(-1deg) translateY(-1px); }
+        }
+
+        /* ==========================================
+           10. EFFECTS & ANIMATIONS
+           ========================================== */
+        @keyframes pulse { from { opacity: 0.5; } to { opacity: 1; } }
+        .bounce-active { animation: bounce 0.6s ease; }
+        @keyframes bounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        .heart-particle { position: fixed; pointer-events: none; z-index: 999; animation: floatUp 2.5s ease-out forwards; }
+        @keyframes floatUp { 0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; } 100% { transform: translateY(-200px) scale(0.6) rotate(45deg); opacity: 0; } }
+        .confetti { position: fixed; width: 8px; height: 16px; border-radius: 4px; z-index: 999; animation: fall 3s ease-out forwards; }
+        @keyframes fall { 0% { transform: translateY(-50px) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
+
+        /* ==========================================
+           تنسيقات الهدايا 
+           ========================================== */
+
+        /* الهدية 1: Bugatti Contract */
+        .bugatti-container { text-align: center; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 15px; }
+        .bugatti-logo { width: 100px; animation: bounce 2s infinite ease-in-out; }
+        
+        .contract-box { background: #fff; border: 3px double #D4AF37; border-radius: 8px; padding: 20px; width: 100%; position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .contract-title { color: #D4AF37; font-weight: 900; font-size: 1.4rem; margin-bottom: 15px; }
+        .contract-text { font-size: 1.05rem; line-height: 1.6; margin-bottom: 25px; color: #555; }
+        
+        .evade-area { position: relative; height: 160px; width: 100%; border-top: 1px dashed #eee; padding-top: 20px; }
+        .btn-dodge { position: absolute; transition: top 0.2s ease-out, right 0.2s ease-out; font-size: 1rem; padding: 0.7rem 1.5rem; z-index: 10; right: 5%; top: 20px; }
+        .btn-reject { position: absolute; font-size: 1rem; padding: 0.7rem 1.5rem; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 5; background-color: #eee; border: none; color: var(--text-dark); }
+        
+        .bugatti-result { display: none; margin-top: 30px; font-size: 1.3rem; color: #d63031; font-weight: 900; animation: pulse 1.5s infinite alternate; line-height: 1.6; }
+
+        /* الهدية 2: العداد */
+        .counter-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; direction: rtl; margin-bottom: 20px; }
+        .c-box { background: #FFFEFC; border: 2px solid var(--primary-pink); border-radius: 12px; padding: 15px 5px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .c-val { font-size: 1.5rem; font-weight: 900; color: var(--dark-pink); display: block; }
+        .c-label { font-size: 0.85rem; color: var(--text-muted); font-weight: 700; }
+        .counter-quote { font-size: 1.1rem; color: var(--text-dark); margin-top: 15px; font-weight: 500; }
+
+        /* الهدية 3: الشجرة والموسيقى أفقيًا */
+        .gift-3-card { max-width: 700px !important; width: 95%; }
+        .gift3-layout { display: flex; flex-direction: row; gap: 15px; width: 100%; align-items: center; justify-content: center; margin-top: 10px; }
+        
+        .tree-section { flex: 1.2; display: flex; justify-content: center; align-items: center; }
+        .music-section { flex: 0.8; }
+
+        .tree-wrapper { position: relative; width: 100%; max-width: 320px; aspect-ratio: 3/4; margin: 0 auto; }
+        .tree-svg-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 15px 15px rgba(0,0,0,0.08)); }
+        
+        .polaroid { position: absolute; padding: 5px 5px 15px 5px; background: white; box-shadow: 0 4px 12px rgba(0,0,0,0.25); cursor: pointer; transition: transform 0.3s, z-index 0s; z-index: 5; border: 1px solid #eee; border-radius: 2px; }
+        .polaroid img { width: 50px; height: 50px; object-fit: cover; }
+        .polaroid:hover { transform: scale(1.2) !important; z-index: 20; }
+        
+        /* تثبيت دقيق للصور على أغصان الـ SVG */
+        .p1 { top: 22%; left: 78%; transform: translate(-50%, -50%) rotate(8deg); }
+        .p2 { top: 38%; left: 18%; transform: translate(-50%, -50%) rotate(-6deg); }
+        .p3 { top: 58%; left: 82%; transform: translate(-50%, -50%) rotate(-12deg); }
+        .p4 { top: 62%; left: 25%; transform: translate(-50%, -50%) rotate(10deg); }
+
+        .music-player { background: #FFFEFC; border: 1px solid var(--primary-pink); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; align-items: center; box-shadow: 0 8px 20px rgba(0,0,0,0.05); }
+        .record-cover { width: 90px; height: 90px; border-radius: 50%; border: 3px solid var(--dark-pink); object-fit: cover; animation: spin 8s linear infinite; animation-play-state: paused; margin-bottom: 15px; }
+        .record-cover.playing { animation-play-state: running; }
+        .player-controls { display: flex; gap: 10px; align-items: center; width: 100%; margin-top: 15px; }
+        .play-btn { background: var(--dark-pink); color: white; border: none; width: 40px; height: 40px; border-radius: 50%; font-size: 1rem; cursor: pointer; display: flex; justify-content: center; align-items: center; }
+        .music-progress { flex: 1; -webkit-appearance: none; height: 5px; border-radius: 5px; background: #f0e6e8; outline: none; }
+        .music-progress::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--dark-pink); cursor: pointer; }
+
+        @media (max-width: 550px) {
+            .gift3-layout { gap: 5px; }
+            .polaroid img { width: 35px; height: 35px; }
+            .polaroid { padding: 3px 3px 10px 3px; }
+            .music-player { padding: 12px; }
+            .record-cover { width: 70px; height: 70px; }
+            .player-controls { flex-direction: column; gap: 8px; }
+            .music-progress { width: 100%; }
+        }
+
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(5px); display: flex; justify-content: center; align-items: center; z-index: 100; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; padding: 20px; }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        .modal-overlay img { max-width: 90%; max-height: 70vh; border: 10px solid white; border-bottom: 40px solid white; box-shadow: 0 20px 40px rgba(0,0,0,0.4); transform: scale(0.8); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .modal-overlay.active img { transform: scale(1); }
+
+        /* الهدية 4: صندوق الرسائل */
+        .msg-display { min-height: 120px; display: flex; justify-content: center; align-items: center; padding: 20px; margin-bottom: 20px; background: #FFFEFC; border: 2px dashed var(--primary-pink); border-radius: 16px; transition: all 0.3s; }
+        .msg-text { font-size: 1.3rem; color: var(--dark-pink); font-weight: 700; line-height: 1.6; text-align: center; opacity: 1; transition: opacity 0.3s; }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        
+    </style>
+</head>
+<body>
+
+    <div class="bg-overlay"></div>
+
+    <section id="intro-scene" class="scene active">
+        <div class="text-1" id="intro-t1">✨ عندي سؤال صغير…</div>
+        <div class="text-2" id="intro-t2">اضغطي أي مكان بالشاشة</div>
+    </section>
+
+    <section id="scene-1" class="scene">
+        <div class="card">
+            <h2>عيد ميلاد مين اليوم؟ 🎀</h2>
+            <div class="btn-container-s1">
+                <button id="btn-no" class="btn btn-secondary">ما بعرف 😛</button>
+                <button id="btn-yes" class="btn btn-primary">أنا!</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="scene-2" class="scene">
+        <div class="card">
+            <h2>كم تتوقعي نسبة حماسي لليوم ؟</h2>
+            <div class="slider-wrapper">
+                <span class="slider-label" style="color: #ff4757;">0%</span>
+                <div class="slider-container">
+                    <input type="range" id="love-slider" class="vertical-slider" min="0" max="100" value="50">
+                </div>
+                <div id="sad-emoji">😢</div>
+                <span class="slider-label" style="color: #2ed573;">100%</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="scene-3" class="scene">
+        <div class="card">
+            <h2>اقطعي الكيكة!</h2>
+            <div class="cake-container" id="cake-wrapper">
+                <img src="cake.png" id="the-cake" class="simple-cake" alt="Cake" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'320\' height=\'320\' viewBox=\'0 0 100 100\'><path d=\'M20 70 Q 50 85 80 70 L 80 40 Q 50 55 20 40 Z\' fill=\'%23E8B4B8\'/><path d=\'M20 40 Q 50 55 80 40 Q 50 25 20 40 Z\' fill=\'%23FAF3F3\' stroke=\'%23A4777E\' stroke-width=\'1.5\'/><rect x=\'48\' y=\'15\' width=\'4\' height=\'15\' fill=\'%23A4777E\' rx=\'2\'/><circle cx=\'50\' cy=\'10\' r=\'3.5\' fill=\'%23D4AF37\'/></svg>'">
+            </div>
+        </div>
+    </section>
+
+    <section id="scene-4" class="scene">
+        <div class="card">
+            <h2>عندي الك رسالة افتحيها!</h2>
+            <div class="envelope-wrapper" id="envelope-wrapper">
+                <div class="envelope-front"></div>
+                <div class="envelope-flap"></div>
+                <div class="heart-seal">❤</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="letter-popup-overlay" id="letter-overlay">
+        <article class="letter">
+            <div class="letter-header" id="recipient-name">عزيزتي</div>
+            <p class="letter-body" id="birthday-message">النص يوضع هنا.</p>
+            <div class="letter-footer" id="sender-name"></div>
+            <button id="btn-go-gifts" class="btn btn-primary btn-full">كملي ما خلصنا!</button>
+        </article>
+    </div>
+
+    <section id="scene-gifts" class="scene">
+        <div class="card">
+            <h2>هدايا صغيرة الك!</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">اختاري اللي بدك اياها</p>
+            <div class="gifts-grid">
+                <img src="https://via.placeholder.com/300/E8B4B8/FFFFFF?text=صورة+1" class="gift-img" onclick="openGift('gift-1')" alt="هدية 1">
+                <img src="https://via.placeholder.com/300/A4777E/FFFFFF?text=صورة+2" class="gift-img" onclick="openGift('gift-2')" alt="هدية 2">
+                <img src="https://via.placeholder.com/300/E8B4B8/FFFFFF?text=صورة+3" class="gift-img" onclick="openGift('gift-3')" alt="هدية 3">
+                <img src="https://via.placeholder.com/300/A4777E/FFFFFF?text=صورة+4" class="gift-img" onclick="openGift('gift-4')" alt="هدية 4">
+            </div>
+        </div>
+    </section>
+
+    <section id="gift-1" class="scene">
+        <div class="card">
+            <div class="bugatti-container">
+                <div id="bugatti-ui" style="width: 100%;">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/6/60/Bugatti_logo.svg" alt="Bugatti" class="bugatti-logo">
+                    <div class="contract-box">
+                        <div class="contract-title">عقد تنازل رسمي</div>
+                        <p class="contract-text">
+                            نحن، شركة Bugatti Motors، نعرض عليكِ استلام إدارة وكيان الشركة بالكامل تقديراً لكِ في هذا اليوم المميز.<br><br>يرجى تحديد قرارك أدناه:
+                        </p>
+                        <div class="evade-area" id="evade-area">
+                            <button class="btn btn-primary btn-dodge" id="btn-accept">موافقة على العرض</button>
+                            <button class="btn btn-secondary btn-reject" id="btn-reject" onclick="rejectBugatti()">رفض العرض</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bugatti-result" id="bugatti-result">
+                    خسارة 😓<br>خلاص بخلي عبدالله يشتريلك الشركة
+                </div>
+            </div>
+            <button class="btn btn-secondary btn-full" onclick="backToGifts('gift-1')" style="margin-top: auto;">الرجوع للهدايا</button>
+        </div>
+    </section>
+
+    <section id="gift-2" class="scene">
+        <div class="card">
+            <h2>⏳ منذ أول مرة عرفتك...</h2>
+            
+            <div class="counter-grid">
+                <div class="c-box"><span class="c-val" id="c-years">0</span><span class="c-label">سنوات</span></div>
+                <div class="c-box"><span class="c-val" id="c-months">0</span><span class="c-label">أشهر</span></div>
+                <div class="c-box"><span class="c-val" id="c-days">0</span><span class="c-label">أيام</span></div>
+                <div class="c-box"><span class="c-val" id="c-hours">0</span><span class="c-label">ساعات</span></div>
+                <div class="c-box"><span class="c-val" id="c-mins">0</span><span class="c-label">دقائق</span></div>
+                <div class="c-box"><span class="c-val" id="c-secs">0</span><span class="c-label">ثواني</span></div>
+            </div>
+            
+            <p class="counter-quote">وكل ثانية تمر… أفرح أني عرفتك أكثر ✨</p>
+            <button class="btn btn-secondary btn-full" onclick="backToGifts('gift-2')">الرجوع للهدايا</button>
+        </div>
+    </section>
+
+    <section id="gift-3" class="scene">
+        <div class="card gift-3-card">
+            <h2>كل غصن… يحمل ذكرى 🌳</h2>
+            
+            <div class="gift3-layout">
+                <div class="tree-section">
+                    <div class="tree-wrapper">
+                        <svg class="tree-svg-img" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M 140 380 C 140 300 145 250 150 200 C 155 250 160 300 160 380 Z" fill="#6B4E41"/>
+                            <path d="M 145 250 C 110 210 60 220 30 200 C 50 190 90 200 149 230" fill="#6B4E41"/>
+                            <path d="M 148 180 C 130 140 90 120 50 90 C 70 100 110 130 150 160" fill="#6B4E41"/>
+                            <path d="M 152 170 C 180 130 220 100 270 70 C 240 90 200 120 151 190" fill="#6B4E41"/>
+                            <path d="M 153 230 C 190 200 250 210 280 190 C 240 180 200 190 151 210" fill="#6B4E41"/>
+                            <g fill="#E8B4B8" opacity="0.6">
+                                <circle cx="45" cy="200" r="30"/>
+                                <circle cx="65" cy="90" r="35"/>
+                                <circle cx="255" cy="75" r="35"/>
+                                <circle cx="270" cy="190" r="30"/>
+                                <circle cx="150" cy="140" r="40"/>
+                            </g>
+                        </svg>
+                        
+                        <div class="polaroid p1" onclick="openPicModal('https://via.placeholder.com/400/E8B4B8/FFFFFF?text=صورة+1')"><img src="https://via.placeholder.com/60/E8B4B8/FFFFFF?text=1" alt="pic"></div>
+                        <div class="polaroid p2" onclick="openPicModal('https://via.placeholder.com/400/A4777E/FFFFFF?text=صورة+2')"><img src="https://via.placeholder.com/60/A4777E/FFFFFF?text=2" alt="pic"></div>
+                        <div class="polaroid p3" onclick="openPicModal('https://via.placeholder.com/400/E8B4B8/FFFFFF?text=صورة+3')"><img src="https://via.placeholder.com/60/E8B4B8/FFFFFF?text=3" alt="pic"></div>
+                        <div class="polaroid p4" onclick="openPicModal('https://via.placeholder.com/400/A4777E/FFFFFF?text=صورة+4')"><img src="https://via.placeholder.com/60/A4777E/FFFFFF?text=4" alt="pic"></div>
+                    </div>
+                </div>
+
+                <div class="music-section">
+                    <div class="music-player">
+                        <img src="https://via.placeholder.com/150/E8B4B8/FFFFFF?text=صورة+الأغنية" id="record" class="record-cover" alt="Cover">
+                        <h3 style="margin: 0; font-size: 1.1rem;">اسم الأغنية</h3>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin: 5px 0;">اسم الفنان</p>
+                        
+                        <audio id="bg-audio" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+                        
+                        <div class="player-controls">
+                            <button class="play-btn" onclick="toggleAudio()" id="play-btn">▶</button>
+                            <input type="range" class="music-progress" id="audio-slider" value="0" min="0" max="100" onchange="seekAudio()">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-secondary btn-full" onclick="backToGifts('gift-3')" style="margin-top: 15px;">الرجوع للهدايا</button>
+        </div>
+    </section>
+
+    <section id="gift-4" class="scene">
+        <div class="card">
+            <h2>💌 رسائل خاصة لكِ</h2>
+            <div class="msg-display">
+                <div class="msg-text" id="random-msg">اضغطي على الزر لفتح أول رسالة ✨</div>
+            </div>
+            <button class="btn btn-primary btn-full" onclick="showRandomMessage()">افتحي رسالة ❤️</button>
+            <button class="btn btn-secondary btn-full" onclick="backToGifts('gift-4')">الرجوع للهدايا</button>
+        </div>
+    </section>
+
+    <div class="modal-overlay" id="pic-modal" onclick="closePicModal()">
+        <img src="" id="modal-img" alt="Zoomed">
+    </div>
+
+    <script>
+        const CONFIG = {
+            recipientName: "بيان", 
+            senderName: "بيني",
+            message: "كل عام وأنتِ ألطف وأجمل من كبر! أتمنى لكِ سنة مليئة بالفرح والضحكات التي تشبه قلبك. هذا الموقع الصغير صنعته خصيصاً لأجلك لأعبر لكِ عن مدى تميز هذا اليوم."
+        };
+
+        document.getElementById('recipient-name').innerText = `عزيزتي ${CONFIG.recipientName} ✨`;
+        document.getElementById('sender-name').innerText = CONFIG.senderName;
+        document.getElementById('birthday-message').innerText = CONFIG.message;
+
+        function navigateToScene(currentId, nextId) {
+            const current = document.getElementById(currentId);
+            const next = document.getElementById(nextId);
+            current.classList.remove('active');
+            setTimeout(() => { next.classList.add('active'); }, 600);
+        }
+
+        /* ---------------- INTRO ---------------- */
+        setTimeout(() => {
+            document.getElementById('intro-t1').style.opacity = '1';
+            document.getElementById('intro-t1').style.transform = 'translateY(0)';
+        }, 500);
+        setTimeout(() => { document.getElementById('intro-t2').style.opacity = '1'; }, 1500);
+
+        document.getElementById('intro-scene').addEventListener('click', () => {
+            navigateToScene('intro-scene', 'scene-1');
+        });
+
+        /* ---------------- SCENE 1 ---------------- */
+        const btnNo = document.getElementById('btn-no');
+        const btnYes = document.getElementById('btn-yes');
+        let clickCount = 0; let yesScale = 1; let noScale = 1;
+
+        btnNo.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (clickCount < 6) {
+                clickCount++; yesScale += 0.3; noScale -= 0.12;
+                btnYes.style.transform = `scale(${yesScale})`;
+                btnNo.style.transform = `scale(${noScale})`;
+                const randomX = (Math.random() - 0.5) * 30;
+                const randomY = (Math.random() - 0.5) * 30;
+                btnNo.style.translate = `${randomX}px ${randomY}px`;
+            }
+        });
+
+        btnYes.addEventListener('click', () => {
+            btnYes.classList.add('bounce-active');
+            setTimeout(() => { navigateToScene('scene-1', 'scene-2'); }, 600);
+        });
+
+        /* ---------------- SCENE 2: SLIDER ---------------- */
+        const slider = document.getElementById('love-slider');
+        const sadEmoji = document.getElementById('sad-emoji');
+        let scene2Done = false;
+        
+        slider.addEventListener('input', () => {
+            if (scene2Done) return;
+            let val = parseInt(slider.value);
+            
+            if (val < 20) {
+                sadEmoji.style.opacity = '1';
+                sadEmoji.style.transform = 'translateY(-15px) scale(1.1)';
+            } else {
+                sadEmoji.style.opacity = '0';
+                sadEmoji.style.transform = 'translateY(0) scale(1)';
+            }
+
+            if (val > 85) {
+                scene2Done = true;
+                slider.disabled = true;
+                createConfetti();
+                setTimeout(() => { navigateToScene('scene-2', 'scene-3'); }, 600);
+            }
+        });
+
+        function resetSlider() {
+            if (!scene2Done) {
+                slider.value = 50;
+                sadEmoji.style.opacity = '0';
+                sadEmoji.style.transform = 'translateY(0) scale(1)';
+            }
+        }
+        slider.addEventListener('touchend', resetSlider);
+        slider.addEventListener('mouseup', resetSlider);
+
+        /* ---------------- SCENE 3: CAKE SWIPE ---------------- */
+        const theCake = document.getElementById('the-cake');
+        const cakeWrapper = document.getElementById('cake-wrapper');
+        let cakeCut = false; let startX = 0; let startY = 0;
+
+        function handleSwipeStart(e) {
+            if (cakeCut) return;
+            startX = e.changedTouches ? e.changedTouches[0].screenX : e.screenX;
+            startY = e.changedTouches ? e.changedTouches[0].screenY : e.screenY;
+        }
+
+        function handleSwipeEnd(e) {
+            if (cakeCut) return;
+            let endX = e.changedTouches ? e.changedTouches[0].screenX : e.screenX;
+            let endY = e.changedTouches ? e.changedTouches[0].screenY : e.screenY;
+            let diffX = Math.abs(endX - startX);
+            let diffY = Math.abs(endY - startY);
+
+            if (diffX > 40 || diffY > 40) {
+                cakeCut = true;
+                const cakeSrc = theCake.src;
+                theCake.style.display = 'none'; 
+                
+                const leftHalf = document.createElement('img');
+                leftHalf.src = cakeSrc; leftHalf.style.position = 'absolute'; leftHalf.style.width = '100%';
+                leftHalf.style.clipPath = 'polygon(0 0, 50% 0, 50% 100%, 0 100%)';
+                leftHalf.style.transition = 'transform 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 1.2s';
+                
+                const rightHalf = document.createElement('img');
+                rightHalf.src = cakeSrc; rightHalf.style.position = 'absolute'; rightHalf.style.width = '100%';
+                rightHalf.style.clipPath = 'polygon(50% 0, 100% 0, 100% 100%, 50% 100%)';
+                rightHalf.style.transition = 'transform 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 1.2s';
+
+                cakeWrapper.appendChild(leftHalf);
+                cakeWrapper.appendChild(rightHalf);
+
+                requestAnimationFrame(() => {
+                    leftHalf.style.transform = 'translate(-40px, 30px) rotate(-15deg)';
+                    rightHalf.style.transform = 'translate(40px, 30px) rotate(15deg)';
+                    leftHalf.style.opacity = '0';
+                    rightHalf.style.opacity = '0';
+                });
+                
+                createConfetti(); createHeartsBurst();
+                setTimeout(() => { navigateToScene('scene-3', 'scene-4'); }, 1500);
+            }
+        }
+
+        cakeWrapper.addEventListener('touchstart', handleSwipeStart);
+        cakeWrapper.addEventListener('touchend', handleSwipeEnd);
+        cakeWrapper.addEventListener('mousedown', handleSwipeStart);
+        cakeWrapper.addEventListener('mouseup', handleSwipeEnd);
+
+        /* ---------------- SCENE 4: ENVELOPE & LETTER ---------------- */
+        const envelopeWrapper = document.getElementById('envelope-wrapper');
+        const letterOverlay = document.getElementById('letter-overlay');
+
+        envelopeWrapper.addEventListener('click', () => {
+            envelopeWrapper.classList.add('open');
+            setTimeout(() => {
+                letterOverlay.classList.add('active');
+                createHeartsBurst();
+            }, 800);
+        });
+
+        /* ---------------- SCENE 5: TRANSITION TO GIFTS ---------------- */
+        document.getElementById('btn-go-gifts').addEventListener('click', () => {
+            letterOverlay.classList.remove('active');
+            setTimeout(() => {
+                document.getElementById('scene-4').classList.remove('active');
+                document.getElementById('scene-gifts').classList.add('active');
+            }, 500);
+        });
+
+        /* ---------------- GIFTS NAVIGATION ---------------- */
+        function openGift(giftId) { navigateToScene('scene-gifts', giftId); }
+        function backToGifts(currentGiftId) { navigateToScene(currentGiftId, 'scene-gifts'); }
+
+        /* ---------------- FX FUNCTIONS ---------------- */
+        function createConfetti() {
+            const colors = ['#E8B4B8', '#A4777E', '#FAF3F3', '#D4AF37'];
+            for (let i = 0; i < 70; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('confetti');
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.top = '-20px';
+                particle.style.transform = `scale(${Math.random() * 0.7 + 0.3})`;
+                particle.style.animationDelay = Math.random() * 0.5 + 's';
+                particle.style.animationDuration = Math.random() * 2 + 2 + 's';
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 4000);
+            }
+        }
+
+        function createHeartsBurst() {
+            for (let i = 0; i < 18; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-particle');
+                heart.innerHTML = Math.random() > 0.5 ? '✨' : '❤';
+                heart.style.left = (Math.random() * 60 + 20) + 'vw';
+                heart.style.top = (Math.random() * 40 + 30) + 'vh';
+                heart.style.fontSize = (Math.random() * 12 + 12) + 'px';
+                heart.style.color = Math.random() > 0.5 ? 'var(--dark-pink)' : '#D4AF37';
+                heart.style.animationDelay = (Math.random() * 0.4) + 's';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 2500);
+            }
+        }
+
+        /* ==========================================
+           منطق الهدايا الأربعة
+           ========================================== */
+
+        // -- الهدية 1: عقد Bugatti وهروب الزر --
+        const evadeArea = document.getElementById('evade-area');
+        const btnAccept = document.getElementById('btn-accept');
+
+        function dodgeAcceptBtn(e) {
+            const areaRect = evadeArea.getBoundingClientRect();
+            const btnRect = btnAccept.getBoundingClientRect();
+            
+            // الحد الأقصى للمحور X و Y داخل المستطيل المخصص
+            const maxX = areaRect.width - btnRect.width;
+            const maxY = areaRect.height - btnRect.height;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            btnAccept.style.right = `${randomX}px`;
+            btnAccept.style.top = `${randomY}px`;
+        }
+
+        btnAccept.addEventListener('mouseover', dodgeAcceptBtn);
+        btnAccept.addEventListener('touchstart', (e) => { e.preventDefault(); dodgeAcceptBtn(); }, {passive: false});
+
+        function rejectBugatti() {
+            document.getElementById('bugatti-ui').style.display = 'none';
+            const resultMsg = document.getElementById('bugatti-result');
+            resultMsg.style.display = 'block';
+            createHeartsBurst();
+        }
+
+        // -- الهدية 2: العداد الزمني --
+        const startDate = new Date('April 15, 2025 19:30:00').getTime();
+        
+        function updateCounter() {
+            const now = new Date().getTime();
+            let diff = now - startDate;
+            if (diff < 0) diff = 0; 
+
+            const y = Math.floor(diff / (1000 * 60 * 60 * 24 * 365.25));
+            const m = Math.floor((diff % (1000 * 60 * 60 * 24 * 365.25)) / (1000 * 60 * 60 * 24 * 30.44));
+            const d = Math.floor((diff % (1000 * 60 * 60 * 24 * 30.44)) / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const min = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('c-years').innerText = y;
+            document.getElementById('c-months').innerText = m;
+            document.getElementById('c-days').innerText = d;
+            document.getElementById('c-hours').innerText = h;
+            document.getElementById('c-mins').innerText = min;
+            document.getElementById('c-secs').innerText = s;
+        }
+        setInterval(updateCounter, 1000); 
+
+        // -- الهدية 3: الموسيقى والصور --
+        const audio = document.getElementById('bg-audio');
+        const playBtn = document.getElementById('play-btn');
+        const record = document.getElementById('record');
+        const audioSlider = document.getElementById('audio-slider');
+
+        function toggleAudio() {
+            if (audio.paused) {
+                audio.play();
+                playBtn.innerText = '⏸';
+                record.classList.add('playing');
+            } else {
+                audio.pause();
+                playBtn.innerText = '▶';
+                record.classList.remove('playing');
+            }
+        }
+
+        audio.addEventListener('timeupdate', () => {
+            if (!isNaN(audio.duration)) {
+                audioSlider.value = (audio.currentTime / audio.duration) * 100;
+            }
+        });
+
+        function seekAudio() { audio.currentTime = (audioSlider.value / 100) * audio.duration; }
+
+        // نافذة عرض الصور 
+        const modal = document.getElementById('pic-modal');
+        const modalImg = document.getElementById('modal-img');
+
+        function openPicModal(imgSrc) {
+            modalImg.src = imgSrc;
+            modal.classList.add('active');
+        }
+        function closePicModal() { modal.classList.remove('active'); }
+
+        const originalBackToGifts = backToGifts;
+        backToGifts = function(currentGiftId) {
+            if (currentGiftId === 'gift-3') {
+                audio.pause();
+                playBtn.innerText = '▶';
+                record.classList.remove('playing');
+            }
+            originalBackToGifts(currentGiftId);
+        }
+
+        // -- الهدية 4: الرسائل العشوائية --
+        const messages = [
+            "أتمنى يومك يضل حلو 🌸", "ابتسمي شوي، الابتسامة بتلبقلك ✨", "وجودك لحاله هدية 🎁",
+            "هاي الرسالة معمولة مخصوص إلك ❤️", "والله إنك شخص مميز جداً 🌟", "كل سنة وإنتِ بألف خير 🎉",
+            "لا تنسي تضحكي اليوم 😄", "شكراً لأنك موجودة في حياتي 💐", "أتمنى كل أحلامك تتحقق 🌠",
+            "أنتِ ألطف من الورد 🌷", "خليكِ قوية وواثقة بحالك 💪", "العالم أجمل بوجودك 🌍",
+            "قلبك الأبيض بيستاهل كل خير 🤍", "بتمنى هالسنة تكون سنة السعادة إلك 🎈",
+            "يا رب أيامك الجاية كلها فرح 🦋", "أنتِ قطعة سكر بهالحياة 🍬", "لا تخلي شي يزعل عيونك الحلوين 👀",
+            "كل لحظة معكِ هي ذكرى حلوة 📸", "أنتِ نجمة بتضوي العتمة ⭐", "خليكِ دايماً متفائلة 🌈",
+            "بتمنى تلاقي السعادة بكل مكان بتروحي عليه 🌻", "شكراً على ضحكتك اللي بتفرح القلب 💖",
+            "أنتِ نعمة كبيرة ✨", "ما في زيك اثنين بالدنيا 👑", "يارب تكون أيامك بتشبه قلبك 🌺",
+            "أنتِ تستحقي كل الحب والتقدير 💌", "أيامك الحلوة لسه جاية 🛤️", "اضحكي، الدني بتساعك 🌿",
+            "أنتِ فخر لكل حدا بيعرفك 💎", "الله يسعد قلبك دايماً وأبداً 🕊️"
+        ];
+        
+        let lastMsgIndex = -1;
+        function showRandomMessage() {
+            const msgBox = document.getElementById('random-msg');
+            let newIndex;
+            do { newIndex = Math.floor(Math.random() * messages.length); } while (newIndex === lastMsgIndex);
+            lastMsgIndex = newIndex;
+            
+            msgBox.style.opacity = '0';
+            setTimeout(() => {
+                msgBox.innerText = messages[newIndex];
+                msgBox.style.opacity = '1';
+                createHeartsBurst(); 
+            }, 300);
+        }
+    </script>
+</body>
+</html>
